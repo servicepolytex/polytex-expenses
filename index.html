@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Polytex Expenses – start page with the app icon for phones.
+    Opened normally, it goes straight to the app. Opened with ?add at the end of the address,
+    it shows how to add the icon to the home screen.
+
+    ► The ONLY line to change: your web app address (Deploy → Manage deployments → Web app URL, ends in /exec)
+  -->
+  <script>var EXEC_URL = 'https://script.google.com/a/macros/polytex.co.il/s/AKfycbw0UhqoIDqZ_iFXM8a4NpTaqGNPtRBuJWi0WOOJJVTMHI6sibT_xoHmlGPwAjKfTV4jpQ/exec';</script>
+  <title>Polytex Expenses</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0F3562">
+  <meta name="apple-mobile-web-app-title" content="Polytex Expenses">
+  <meta name="application-name" content="Polytex Expenses">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/favicon-48.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <style>
+    body { margin: 0; font-family: Rubik, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; background: #F4F6FA; color: #12223A; display: flex; min-height: 100vh; align-items: center; justify-content: center; }
+    .box { text-align: center; padding: 24px; max-width: 440px; }
+    img.icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 24px rgba(15,53,98,.18); }
+    h1 { font-size: 22px; margin: 18px 0 6px; }
+    a.btn { display: inline-block; margin-top: 16px; background: #0F3562; color: #fff; padding: 12px 22px; border-radius: 12px; text-decoration: none; font-weight: 600; }
+    p { color: #4A5A72; line-height: 1.5; }
+    .steps { text-align: start; background: #fff; border-radius: 14px; padding: 14px 18px; margin-top: 18px; font-size: 15px; line-height: 1.6; }
+    .steps b { color: #0F3562; }
+    .err { color: #B91C1C; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <img class="icon" src="icons/icon-192.png" alt="">
+    <h1>Polytex Expenses · דיווח הוצאות</h1>
+    <p id="opening">פותח את האפליקציה… · Opening the app…</p>
+    <p id="notset" class="err" hidden>The web app address is not set in index.html yet (EXEC_URL).</p>
+    <div id="add" hidden>
+      <div class="steps" dir="rtl">
+        <b>iPhone (Safari):</b> לחצו על כפתור השיתוף <span aria-hidden="true">⬆️</span> ← „הוספה למסך הבית" ← „הוספה".<br>
+        <b>Android (Chrome):</b> לחצו על ⋮ ← „הוספה למסך הבית" ← „הוספה".
+      </div>
+      <div class="steps" dir="ltr">
+        <b>iPhone (Safari):</b> tap Share <span aria-hidden="true">⬆️</span> → “Add to Home Screen” → Add.<br>
+        <b>Android (Chrome):</b> tap ⋮ → “Add to Home screen” → Add.
+      </div>
+      <p>האייקון יפתח את האפליקציה. · The icon opens the app.</p>
+    </div>
+    <a class="btn" id="go" href="#">פתיחת האפליקציה · Open the app</a>
+  </div>
+  <script>
+    (function () {
+      var set = /^https:\/\/script\.google\.com\//.test(EXEC_URL);
+      var go = document.getElementById('go');
+      if (!set) { document.getElementById('notset').hidden = false; document.getElementById('opening').hidden = true; go.hidden = true; return; }
+      go.href = EXEC_URL;
+      if (/[?&]add\b/.test(location.search)) {
+        // Show the steps, and clean the address so the home-screen icon saves the plain one (which opens the app).
+        document.getElementById('add').hidden = false;
+        document.getElementById('opening').hidden = true;
+        try { history.replaceState(null, '', location.pathname); } catch (e) {}
+        return;
+      }
+      location.replace(EXEC_URL);
+    })();
+  </script>
+</body>
+</html>
